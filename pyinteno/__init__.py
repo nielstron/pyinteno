@@ -6,7 +6,7 @@ import json
 import logging
 from dataclasses import dataclass
 from datetime import timedelta, datetime
-from typing import Any, Dict, List, Union
+from typing import Any, Dict, List, Union, Optional
 
 import websockets.asyncio.client
 from websockets.asyncio.client import ClientConnection
@@ -87,6 +87,7 @@ class IntenoDevice:
 class WiredIntenoDevice(IntenoDevice):
     ethport: str = None
     linkspeed: str = None
+    repeated: Optional[bool] = None
 
 
 @dataclass
@@ -428,6 +429,7 @@ class Inteno:
         )
         devices: dict[str, dict] = await self._rcv_rpc()
         _LOGGER.debug("Received devices: %s", devices)
+        print(devices)
         devices_parsed = {
             key: IntenoDevice.from_dict(value) for key, value in devices.items()
         }
